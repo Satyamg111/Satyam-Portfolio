@@ -51,13 +51,13 @@ const experience = [
     company: 'Blue Yonder',
     location: 'Hyderabad, Telangana',
     year: 'July 2025 – Present',
-    // points: [
-    //   'Designed and developed REST APIs to integrate AI agents for dynamic task execution and real-time response handling.',
-    //   'Extended an existing agent orchestration platform by integrating new agents based on business requirements, leveraging FastAPI for high-performance async execution.',
-    //   'Integrated internal services into the backend ecosystem, enabling seamless data exchange across platforms and improving system interoperability.',
-    //   'Redesigned core UI components, reducing render time and improving page responsiveness by 25%.',
-    //   'Reduced API response time by 30% through query optimization and caching strategies.',
-    // ],
+    points: [
+      'Designed and developed REST APIs to integrate AI agents for dynamic task execution and real-time response handling.',
+      'Extended an existing agent orchestration platform by integrating new agents based on business requirements, leveraging FastAPI for high-performance async execution.',
+      'Integrated internal services into the backend ecosystem, enabling seamless data exchange across platforms and improving system interoperability.',
+      'Redesigned core UI components, reducing render time and improving page responsiveness by 25%.',
+      'Reduced API response time by 30% through query optimization and caching strategies.',
+    ],
     icon: '💼',
   },
   {
@@ -65,11 +65,11 @@ const experience = [
     company: 'Blue Yonder',
     location: 'Hyderabad, Telangana',
     year: 'Jan 2025 – June 2025',
-    // points: [
-    //   'Resolved critical defects in a production web application, improving stability and user experience.',
-    //   'Utilized Jira to effectively manage and prioritize tasks, progress, and ensure timely delivery of bug fixes and performance improvements.',
-    //   'Documented resolved issues and optimization strategies to ensure knowledge transfer and code maintainability.',
-    // ],
+    points: [
+      'Resolved critical defects in a production web application, improving stability and user experience.',
+      'Utilized Jira to effectively manage and prioritize tasks, progress, and ensure timely delivery of bug fixes and performance improvements.',
+      'Documented resolved issues and optimization strategies to ensure knowledge transfer and code maintainability.',
+    ],
     icon: '🚀',
   },
 ]
