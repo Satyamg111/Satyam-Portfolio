@@ -47,14 +47,24 @@ const education = [
 
 const experience = [
   {
+    role: 'Software Engineer',
+    company: 'Blue Yonder',
+    location: 'Hyderabad, Telangana',
+    year: 'Aug 2026 – Present',
+    points: [
+      'Developed and maintained scalable backend services using Node.js and Express.js for enterprise supply chain solutions.',
+      'Integrated internal services into the backend ecosystem, enabling seamless data exchange across platforms and improving system interoperability.',
+    ],
+    icon: '💼',
+  },
+  {
     role: 'Associate Software Engineer',
     company: 'Blue Yonder',
     location: 'Hyderabad, Telangana',
-    year: 'July 2025 – Present',
+    year: 'July 2025 – July 2026',
     points: [
       'Designed and developed REST APIs to integrate AI agents for dynamic task execution and real-time response handling.',
       'Extended an existing agent orchestration platform by integrating new agents based on business requirements, leveraging FastAPI for high-performance async execution.',
-      'Integrated internal services into the backend ecosystem, enabling seamless data exchange across platforms and improving system interoperability.',
       'Redesigned core UI components, reducing render time and improving page responsiveness by 25%.',
       'Reduced API response time by 30% through query optimization and caching strategies.',
     ],

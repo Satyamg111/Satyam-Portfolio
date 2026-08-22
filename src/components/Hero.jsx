@@ -6,8 +6,8 @@ import { HiArrowDown } from 'react-icons/hi'
 import './Hero.css'
 
 const roles = [
+  'Software Engineer @ Blue Yonder',
   'Full Stack Developer',
-  'Associate SDE @ Blue Yonder',
   'React.js Specialist',
   'Problem Solver (950+ DSA)',
 ]

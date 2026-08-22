@@ -40,7 +40,7 @@ const projects = [
     title: 'Store Management System',
     description:
       'A role-based store management system with separate admin and customer interfaces. Admins can manage inventory while customers can browse products, manage carts, and checkout. Built with MySQL for efficient data storage.',
-    tech: ['React.js', 'Node.js', 'MySQL', 'Express.js'],
+    tech: ['Java', 'JDBC', 'MySQL'],
     github: 'https://github.com/Satyamg111',
     live: '#',
     gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
