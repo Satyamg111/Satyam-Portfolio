@@ -94,7 +94,7 @@ const About = () => {
                 <pre className="about__code-content">
                   {`const developer = {
   name: "Satyam Gupta",
-  role: "Associate SDE",
+  role: "Software Engineer",
   company: "Blue Yonder",
   education: "MCA @ NIT Warangal",
   skills: [
@@ -117,10 +117,10 @@ const About = () => {
             transition={{ duration: 0.7, delay: 0.3 }}
           >
             <p className="about__description">
-              I'm a <span className="gradient-text">Full Stack Developer</span> at Blue Yonder
+              I'm a <span className="gradient-text">Software Engineer</span> at Blue Yonder
               with experience in building secure, real-time, and scalable web applications
-              using React.js, Node.js, and MongoDB. I've contributed to production systems
-              by developing new features, optimizing React components, and improving backend performance.
+              using React.js, Node.js. I've contributed to production systems
+              by developing new features and improving performance.
             </p>
             <p className="about__description">
               With an MCA from NIT Warangal and a strong foundation in data structures,
@@ -129,7 +129,7 @@ const About = () => {
               on LeetCode and 450+ on GeeksforGeeks.
             </p>
 
-            <motion.div
+            {/* <motion.div
               className="about__stats"
               variants={containerVariants}
               initial="hidden"
@@ -145,7 +145,7 @@ const About = () => {
                   <span className="about__stat-label">{stat.label}</span>
                 </motion.div>
               ))}
-            </motion.div>
+            </motion.div> */}
 
             <motion.div
               className="about__cta"
