@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -6,9 +6,9 @@ import Education from './components/Education'
 import Projects from './components/Projects'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import Chatbot from './components/Chatbot'
-import ParticleBackground from './components/ParticleBackground'
 import './App.css'
+
+const Chatbot = lazy(() => import('./components/Chatbot'))
 
 function App() {
   const [isLoaded, setIsLoaded] = useState(false)
@@ -19,7 +19,6 @@ function App() {
 
   return (
     <div className={`app ${isLoaded ? 'app--loaded' : ''}`}>
-      <ParticleBackground />
       <Navbar />
       <main>
         <Hero />
@@ -29,7 +28,9 @@ function App() {
         <Contact />
       </main>
       <Footer />
-      <Chatbot />
+      <Suspense fallback={null}>
+        <Chatbot />
+      </Suspense>
     </div>
   )
 }

@@ -3,156 +3,119 @@ import { motion, useInView } from 'framer-motion'
 import { FaCode, FaServer, FaPalette, FaRocket } from 'react-icons/fa'
 import './About.css'
 
-const stats = [
-  { value: '500+', label: 'LeetCode Problems' },
-  { value: '450+', label: 'GFG Problems' },
-  { value: 'NIT', label: 'Warangal (MCA)' },
-  { value: '30%', label: 'API Perf. Boost' },
-]
-
 const highlights = [
   {
     icon: <FaCode />,
-    title: 'Frontend Dev',
-    desc: 'Building responsive UIs with React, modern CSS, and animations.',
+    title: 'Frontend Architecture',
+    desc: 'Responsive, accessible UIs in React with clean state and smooth motion.',
   },
   {
     icon: <FaServer />,
-    title: 'Backend Dev',
-    desc: 'Designing scalable APIs with Node.js, Express, and MongoDB.',
+    title: 'Backend & APIs',
+    desc: 'Scalable Node.js, Express, and FastAPI services built for low latency.',
   },
   {
     icon: <FaPalette />,
-    title: 'UI/UX Design',
-    desc: 'Creating intuitive, beautiful interfaces that users love.',
+    title: 'Product Craft',
+    desc: 'Thoughtful typography, clear hierarchy, and intentional interactions.',
   },
   {
     icon: <FaRocket />,
     title: 'Performance',
-    desc: 'Optimizing for speed, accessibility, and best practices.',
+    desc: 'Query optimization, caching, and render tuning for production apps.',
   },
 ]
 
 const About = () => {
   const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-100px' })
+  const isInView = useInView(ref, { once: true, margin: '-80px' })
 
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-      },
+      transition: { staggerChildren: 0.1 },
     },
   }
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
+    hidden: { opacity: 0, y: 20 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.6, ease: 'easeOut' },
+      transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
     },
   }
 
   return (
     <section className="about section" id="about" ref={ref}>
       <div className="container">
-        <motion.h2
-          className="section-title"
-          initial={{ opacity: 0, y: 20 }}
+        <motion.div
+          className="section-header"
+          initial={{ opacity: 0, y: 18 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
         >
-          About Me
-        </motion.h2>
-        <motion.p
-          className="section-subtitle"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.1 }}
-        >
-          Get to know who I am and what drives me
-        </motion.p>
+          <span className="section-kicker">About</span>
+          <h2 className="section-title">Engineering with craft &amp; clarity</h2>
+          <p className="section-subtitle">
+            Get to know who I am, what I build, and how I approach problems.
+          </p>
+        </motion.div>
 
         <div className="about__grid">
           <motion.div
             className="about__text-block"
-            initial={{ opacity: 0, x: -40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.2 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.55, delay: 0.1 }}
           >
             <div className="about__visual-card glass-card">
-              <div className="about__code-block">
-                <div className="about__code-header">
-                  <span className="about__dot about__dot--red" />
-                  <span className="about__dot about__dot--yellow" />
-                  <span className="about__dot about__dot--green" />
-                  <span className="about__code-filename">about.js</span>
+              <div className="about__code-header">
+                <div className="about__code-dots">
+                  <span className="about__dot" />
+                  <span className="about__dot" />
+                  <span className="about__dot" />
                 </div>
-                <pre className="about__code-content">
-                  {`const developer = {
+                <span className="about__code-filename">profile.ts</span>
+              </div>
+              <pre className="about__code-content">
+                {`const engineer = {
   name: "Satyam Gupta",
   role: "Software Engineer",
   company: "Blue Yonder",
   education: "MCA @ NIT Warangal",
-  skills: [
+  focus: [
     "React.js",
-    "Node.js",
-    "AI Agent APIs",
+    "Node.js & Express",
+    "FastAPI & AI Agents",
     "DSA (950+ solved)"
   ],
-  motto: "Code. Create. Inspire."
+  location: "Hyderabad, India"
 };`}
-                </pre>
-              </div>
+              </pre>
             </div>
           </motion.div>
 
           <motion.div
             className="about__info"
-            initial={{ opacity: 0, x: 40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.3 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.55, delay: 0.18 }}
           >
             <p className="about__description">
               I'm a <span className="gradient-text">Software Engineer</span> at Blue Yonder
-              with experience in building secure, real-time, and scalable web applications
-              using React.js, Node.js. I've contributed to production systems
-              by developing new features and improving performance.
+              building secure, real-time, and scalable web applications across
+              React.js, Node.js, and FastAPI. I focus on shipping reliable features
+              and measurable performance improvements in production systems.
             </p>
             <p className="about__description">
-              With an MCA from NIT Warangal and a strong foundation in data structures,
-              algorithms, and software engineering, I'm passionate about performance
-              engineering and delivering user-centric solutions. I've solved 500+ problems
-              on LeetCode and 450+ on GeeksforGeeks.
+              With an MCA from NIT Warangal and a strong foundation in data structures
+              and algorithms (500+ problems on LeetCode, 450+ on GeeksforGeeks), I care
+              deeply about clean architecture and responsive user experiences.
             </p>
 
-            {/* <motion.div
-              className="about__stats"
-              variants={containerVariants}
-              initial="hidden"
-              animate={isInView ? 'visible' : 'hidden'}
-            >
-              {stats.map((stat) => (
-                <motion.div
-                  key={stat.label}
-                  className="about__stat glass-card"
-                  variants={itemVariants}
-                >
-                  <span className="about__stat-value">{stat.value}</span>
-                  <span className="about__stat-label">{stat.label}</span>
-                </motion.div>
-              ))}
-            </motion.div> */}
-
-            <motion.div
-              className="about__cta"
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.5 }}
-            >
+            <div className="about__cta">
               <a
                 href="https://drive.google.com/file/d/1Qnv14abFxGnrpZd5kWwXn6uqRxOjiEZI/view?usp=drive_link"
                 target="_blank"
@@ -160,9 +123,9 @@ const About = () => {
                 className="btn-primary"
                 id="about-resume-btn"
               >
-                Download CV
+                Download CV ↗
               </a>
-            </motion.div>
+            </div>
           </motion.div>
         </div>
 
@@ -177,7 +140,6 @@ const About = () => {
               key={item.title}
               className="about__highlight glass-card"
               variants={itemVariants}
-              whileHover={{ y: -8, scale: 1.02 }}
             >
               <div className="about__highlight-icon">{item.icon}</div>
               <h3 className="about__highlight-title">{item.title}</h3>

@@ -2,14 +2,15 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-scroll'
 import { FaGithub, FaLinkedinIn, FaInstagram } from 'react-icons/fa'
-import { HiArrowDown } from 'react-icons/hi'
+import { HiArrowDown, HiArrowRight } from 'react-icons/hi'
+import heroAvatar from '../assets/hero-avatar.jpg'
 import './Hero.css'
 
 const roles = [
   'Software Engineer @ Blue Yonder',
   'Full Stack Developer',
-  'React.js Specialist',
-  'Problem Solver (950+ DSA)',
+  'React.js & Node.js Engineer',
+  'AI Agent API Builder',
 ]
 
 const Hero = () => {
@@ -33,7 +34,7 @@ const Hero = () => {
             ? currentRole.substring(0, text.length - 1)
             : currentRole.substring(0, text.length + 1)
         )
-      }, isDeleting ? 40 : 80)
+      }, isDeleting ? 40 : 75)
     }
 
     return () => clearTimeout(timeout)
@@ -47,66 +48,37 @@ const Hero = () => {
 
   return (
     <section className="hero section" id="home">
-      {/* Gradient orbs */}
-      <div className="hero__orb hero__orb--1" />
-      <div className="hero__orb hero__orb--2" />
-      <div className="hero__orb hero__orb--3" />
-
       <div className="hero__container container">
         <motion.div
           className="hero__content"
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         >
-          <motion.p
-            className="hero__greeting"
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-          >
-            <span className="hero__wave">👋</span> Hey there, I'm
-          </motion.p>
+          <div className="hero__status">
+            <span className="hero__status-dot" />
+            <span>Software Engineer · Blue Yonder</span>
+          </div>
 
-          <motion.h1
-            className="hero__name"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-          >
-            Satyam Gupta
-          </motion.h1>
+          <h1 className="hero__name">
+            Satyam <span className="hero__name-serif">Gupta</span>
+          </h1>
 
-          <motion.div
-            className="hero__role-wrapper"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-          >
-            <span className="hero__role-prefix">I'm a </span>
+          <div className="hero__role-wrapper">
+            <span className="hero__role-prefix">&gt; </span>
             <span className="hero__role-text">{text}</span>
-            <span className="hero__cursor">|</span>
-          </motion.div>
+            <span className="hero__cursor">_</span>
+          </div>
 
-          <motion.p
-            className="hero__description"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.0 }}
-          >
-            Full-stack developer building secure, real-time, and scalable web applications.
-            Skilled in React.js, Node.js, and AI-driven workflows at Blue Yonder.
-          </motion.p>
+          <p className="hero__description">
+            Building secure, real-time, and scalable web applications. Focused on
+            React.js, Node.js, FastAPI, and high-reliability AI agent workflows.
+          </p>
 
-          <motion.div
-            className="hero__buttons"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.2 }}
-          >
+          <div className="hero__buttons">
             <Link to="projects" smooth={true} offset={-80} duration={500}>
               <button className="btn-primary" id="view-work-btn">
-                View My Work
+                View Selected Work <HiArrowRight />
               </button>
             </Link>
             <Link to="contact" smooth={true} offset={-80} duration={500}>
@@ -114,75 +86,62 @@ const Hero = () => {
                 Get In Touch
               </button>
             </Link>
-          </motion.div>
+          </div>
 
-          <motion.div
-            className="hero__socials"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 1.4 }}
-          >
-            {socialLinks.map((social, i) => (
-              <motion.a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hero__social-link"
-                aria-label={social.label}
-                whileHover={{ y: -4, scale: 1.15 }}
-                whileTap={{ scale: 0.95 }}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 1.5 + i * 0.1 }}
-              >
-                {social.icon}
-              </motion.a>
-            ))}
-          </motion.div>
+          <div className="hero__meta-row">
+            <div className="hero__socials">
+              {socialLinks.map((social) => (
+                <motion.a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hero__social-link"
+                  aria-label={social.label}
+                  whileHover={{ y: -3 }}
+                  whileTap={{ scale: 0.96 }}
+                >
+                  {social.icon}
+                </motion.a>
+              ))}
+            </div>
+            <div className="hero__stat-pill">
+              <span className="hero__stat-num">950+</span>
+              <span className="hero__stat-label">DSA Solved</span>
+            </div>
+          </div>
         </motion.div>
 
         <motion.div
           className="hero__visual"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
+          initial={{ opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="hero__avatar-wrapper">
-            <div className="hero__avatar-ring" />
-            <div className="hero__avatar-ring hero__avatar-ring--2" />
-            <div className="hero__avatar">
-              <span className="hero__avatar-emoji">👨‍💻</span>
+          <div className="hero__portrait-frame">
+            <div className="hero__portrait-offset" />
+            <div className="hero__portrait-card">
+              <img
+                src={heroAvatar}
+                alt="Satyam Gupta working at his desk"
+                className="hero__portrait-img"
+                decoding="async"
+              />
+              <div className="hero__portrait-caption">
+                <div>
+                  <span className="hero__caption-title">Hyderabad, IN</span>
+                  <span className="hero__caption-sub">MCA · NIT Warangal</span>
+                </div>
+                <span className="hero__caption-tag">Full Stack</span>
+              </div>
             </div>
           </div>
-          {/* Floating tech badges */}
-          <motion.div
-            className="hero__badge hero__badge--react"
-            animate={{ y: [-8, 8, -8] }}
-            transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            ⚛️ React
-          </motion.div>
-          <motion.div
-            className="hero__badge hero__badge--node"
-            animate={{ y: [8, -8, 8] }}
-            transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            🟢 Node.js
-          </motion.div>
-          <motion.div
-            className="hero__badge hero__badge--js"
-            animate={{ y: [-6, 10, -6] }}
-            transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            ✨ JavaScript
-          </motion.div>
         </motion.div>
       </div>
 
       <div className="hero__scroll-indicator">
-        <Link to="about" smooth={true} offset={-80} duration={500}>
-          <HiArrowDown size={24} />
+        <Link to="about" smooth={true} offset={-80} duration={500} aria-label="Scroll to About">
+          <HiArrowDown size={20} />
         </Link>
       </div>
     </section>
