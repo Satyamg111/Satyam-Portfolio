@@ -1,29 +1,35 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-scroll'
-import { HiMenuAlt3, HiX, HiSun, HiMoon, HiColorSwatch } from 'react-icons/hi'
+import { HiMenuAlt3, HiX, HiColorSwatch } from 'react-icons/hi'
 import './Navbar.css'
 
 const navLinks = [
   { to: 'home', label: 'Home' },
   { to: 'about', label: 'About' },
-  { to: 'education', label: 'Education' },
-  { to: 'projects', label: 'Projects' },
+  { to: 'education', label: 'Experience' },
+  { to: 'projects', label: 'Work' },
   { to: 'contact', label: 'Contact' },
 ]
 
 const themes = [
-  { id: 'dark', name: 'Dark', color: '#0a0a1a' },
-  { id: 'light', name: 'Light', color: '#f4f6fa' },
-  { id: 'dracula', name: 'Dracula', color: '#282a36' },
-  { id: 'ocean', name: 'Ocean', color: '#0f172a' },
-  { id: 'sunset', name: 'Sunset', color: '#2d1b2e' }
+  { id: 'dark', name: 'Obsidian', color: '#e89b48' },
+  { id: 'light', name: 'Paper', color: '#c2592b' },
+  { id: 'dracula', name: 'Graphite', color: '#6fd3a7' },
+  { id: 'ocean', name: 'Slate', color: '#60a5fa' },
+  { id: 'sunset', name: 'Espresso', color: '#f2845c' },
 ]
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [themeDropdownOpen, setThemeDropdownOpen] = useState(false)
-  const [theme, setTheme] = useState(localStorage.getItem('theme') || 'dark')
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('theme') || 'dark'
+    } catch {
+      return 'dark'
+    }
+  })
   const themeRef = useRef(null)
 
   useEffect(() => {
@@ -32,18 +38,32 @@ const Navbar = () => {
         setThemeDropdownOpen(false)
       }
     }
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setThemeDropdownOpen(false)
+        setMenuOpen(false)
+      }
+    }
     document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
   }, [])
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
-    localStorage.setItem('theme', theme)
+    try {
+      localStorage.setItem('theme', theme)
+    } catch {
+      // Ignore storage errors in restricted browsing contexts
+    }
   }, [theme])
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50)
+      setScrolled(window.scrollY > 30)
     }
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
@@ -62,9 +82,8 @@ const Navbar = () => {
           className="navbar__logo"
           onClick={closeMenu}
         >
-          <span className="navbar__logo-bracket">&lt;</span>
-          SG
-          <span className="navbar__logo-bracket"> /&gt;</span>
+          <span className="navbar__logo-mark">SG</span>
+          <span className="navbar__logo-text">satyam.dev</span>
         </Link>
 
         <div className={`navbar__menu ${menuOpen ? 'navbar__menu--open' : ''}`}>
@@ -87,65 +106,39 @@ const Navbar = () => {
             href="https://drive.google.com/file/d/1Qnv14abFxGnrpZd5kWwXn6uqRxOjiEZI/view?usp=drive_link"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-primary navbar__resume-btn"
+            className="btn-outline navbar__resume-btn"
           >
-            Resume
+            Resume ↗
           </a>
         </div>
 
-        <div className="navbar__actions" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <div ref={themeRef} style={{ position: 'relative' }}>
-            <button 
-              className="navbar__theme-toggle" 
+        <div className="navbar__actions">
+          <div className="navbar__theme-wrapper" ref={themeRef}>
+            <button
+              className="navbar__theme-toggle"
               onClick={() => setThemeDropdownOpen(!themeDropdownOpen)}
-              style={{ background: 'transparent', color: 'var(--text-primary)', border: 'none', display: 'flex', cursor: 'pointer' }}
               aria-label="Toggle theme"
+              aria-expanded={themeDropdownOpen}
             >
-              <HiColorSwatch size={24} />
+              <HiColorSwatch size={20} />
             </button>
             {themeDropdownOpen && (
-              <div style={{
-                position: 'absolute',
-                top: '40px',
-                right: '0',
-                background: 'var(--bg-glass)',
-                backdropFilter: 'blur(16px)',
-                WebkitBackdropFilter: 'blur(16px)',
-                border: '1px solid var(--glass-border)',
-                borderRadius: 'var(--radius-md)',
-                padding: '8px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '8px',
-                boxShadow: 'var(--glass-shadow)',
-                zIndex: 100,
-                minWidth: '120px'
-              }}>
-                {themes.map(t => (
+              <div className="navbar__theme-menu" role="menu">
+                {themes.map((t) => (
                   <button
                     key={t.id}
-                    onClick={() => { setTheme(t.id); setThemeDropdownOpen(false); }}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '12px',
-                      background: 'transparent',
-                      border: 'none',
-                      color: 'var(--text-primary)',
-                      cursor: 'pointer',
-                      padding: '8px',
-                      borderRadius: '4px',
-                      width: '100%',
-                      textAlign: 'left',
-                      transition: 'var(--transition-fast)'
+                    role="menuitem"
+                    className={`navbar__theme-option ${theme === t.id ? 'navbar__theme-option--active' : ''}`}
+                    onClick={() => {
+                      setTheme(t.id)
+                      setThemeDropdownOpen(false)
                     }}
-                    onMouseEnter={(e) => e.currentTarget.style.background = 'var(--bg-glass-hover)'}
-                    onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
                   >
-                    <span style={{
-                      width: '16px', height: '16px', borderRadius: '50%', background: t.color, border: '1px solid var(--glass-border)'
-                    }}></span>
-                    <span style={{ fontSize: '14px', fontWeight: theme === t.id ? '600' : '400' }}>{t.name}</span>
+                    <span
+                      className="navbar__theme-swatch"
+                      style={{ background: t.color }}
+                    />
+                    <span>{t.name}</span>
                   </button>
                 ))}
               </div>
@@ -155,9 +148,10 @@ const Navbar = () => {
             className="navbar__toggle"
             onClick={toggleMenu}
             aria-label="Toggle navigation menu"
+            aria-expanded={menuOpen}
             id="nav-toggle"
           >
-            {menuOpen ? <HiX size={28} /> : <HiMenuAlt3 size={28} />}
+            {menuOpen ? <HiX size={24} /> : <HiMenuAlt3 size={24} />}
           </button>
         </div>
       </div>

@@ -15,13 +15,13 @@ const ParticleBackground = () => {
       canvas.height = window.innerHeight
     }
 
-    resize()
-    window.addEventListener('resize', resize)
-
-    window.addEventListener('mousemove', (e) => {
+    const handleMouseMove = (e) => {
       mouse.x = e.x
       mouse.y = e.y
-    })
+    }
+
+    resize()
+    window.addEventListener('mousemove', handleMouseMove)
 
     class Particle {
       constructor() {
@@ -101,12 +101,25 @@ const ParticleBackground = () => {
       animationId = requestAnimationFrame(animate)
     }
 
+    const handleResize = () => {
+      resize()
+      init()
+    }
+    window.addEventListener('resize', handleResize)
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     init()
-    animate()
+    if (prefersReducedMotion) {
+      particles.forEach((p) => p.draw())
+      connectParticles()
+    } else {
+      animate()
+    }
 
     return () => {
       cancelAnimationFrame(animationId)
-      window.removeEventListener('resize', resize)
+      window.removeEventListener('resize', handleResize)
+      window.removeEventListener('mousemove', handleMouseMove)
     }
   }, [])
 

@@ -1,5 +1,5 @@
 import { Link } from 'react-scroll'
-import { FaGithub, FaLinkedinIn, FaInstagram, FaHeart, FaArrowUp } from 'react-icons/fa'
+import { FaGithub, FaLinkedinIn, FaInstagram, FaArrowUp } from 'react-icons/fa'
 import './Footer.css'
 
 const Footer = () => {
@@ -10,29 +10,34 @@ const Footer = () => {
       <div className="footer__container container">
         <div className="footer__top">
           <div className="footer__brand">
-            <span className="footer__logo">
-              <span className="footer__logo-bracket">&lt;</span>
-              SG
-              <span className="footer__logo-bracket"> /&gt;</span>
-            </span>
+            <div className="footer__logo">
+              <span className="footer__logo-mark">SG</span>
+              <span className="footer__logo-text">satyam.dev</span>
+            </div>
             <p className="footer__tagline">
-              Building digital experiences with passion & precision.
+              Full-stack engineering, AI workflows, and thoughtful product craft.
             </p>
           </div>
 
           <div className="footer__links">
-            <h4 className="footer__heading">Quick Links</h4>
+            <h4 className="footer__heading">Navigation</h4>
             <div className="footer__nav">
-              {['home', 'about', 'education', 'projects', 'contact'].map((link) => (
+              {[
+                { to: 'home', label: 'Home' },
+                { to: 'about', label: 'About' },
+                { to: 'education', label: 'Experience' },
+                { to: 'projects', label: 'Work' },
+                { to: 'contact', label: 'Contact' },
+              ].map((link) => (
                 <Link
-                  key={link}
-                  to={link}
+                  key={link.to}
+                  to={link.to}
                   smooth={true}
                   offset={-80}
                   duration={500}
                   className="footer__link"
                 >
-                  {link.charAt(0).toUpperCase() + link.slice(1)}
+                  {link.label}
                 </Link>
               ))}
             </div>
@@ -58,13 +63,13 @@ const Footer = () => {
 
         <div className="footer__bottom">
           <p className="footer__copyright">
-            © {currentYear} Satyam Gupta. Made with <FaHeart className="footer__heart" /> and React
+            © {currentYear} Satyam Gupta. Built with React &amp; Vite.
           </p>
 
           <Link
             to="home"
             smooth={true}
-            duration={800}
+            duration={700}
             className="footer__back-to-top"
             aria-label="Back to top"
           >

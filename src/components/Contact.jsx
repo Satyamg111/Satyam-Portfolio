@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { motion, useInView } from 'framer-motion'
 import {
   FaPaperPlane, FaMapMarkerAlt, FaEnvelope, FaPhone,
@@ -20,11 +20,17 @@ const socialLinks = [
 
 const Contact = () => {
   const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-100px' })
+  const isInView = useInView(ref, { once: true, margin: '-80px' })
   const [formData, setFormData] = useState({ name: '', email: '', message: '' })
   const [errors, setErrors] = useState({})
-  const [status, setStatus] = useState(null) // 'success' | 'error' | null
+  const [status, setStatus] = useState(null)
   const [sending, setSending] = useState(false)
+  const timersRef = useRef([])
+
+  useEffect(() => {
+    const timers = timersRef.current
+    return () => timers.forEach((id) => clearTimeout(id))
+  }, [])
 
   const validate = () => {
     const newErrors = {}
@@ -55,51 +61,43 @@ const Contact = () => {
     }
 
     setSending(true)
-    // Simulate sending
-    setTimeout(() => {
+    const sendTimer = setTimeout(() => {
       setSending(false)
       setStatus('success')
       setFormData({ name: '', email: '', message: '' })
-      setTimeout(() => setStatus(null), 5000)
+      const statusTimer = setTimeout(() => setStatus(null), 5000)
+      timersRef.current.push(statusTimer)
     }, 1500)
+    timersRef.current.push(sendTimer)
   }
 
   return (
     <section className="contact section" id="contact" ref={ref}>
-      {/* Background gradient */}
-      <div className="contact__bg-orb contact__bg-orb--1" />
-      <div className="contact__bg-orb contact__bg-orb--2" />
-
       <div className="container">
-        <motion.h2
-          className="section-title"
-          initial={{ opacity: 0, y: 20 }}
+        <motion.div
+          className="section-header"
+          initial={{ opacity: 0, y: 18 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
         >
-          Get In Touch
-        </motion.h2>
-        <motion.p
-          className="section-subtitle"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.1 }}
-        >
-          Have a project in mind or just want to say hi? Let's connect!
-        </motion.p>
+          <span className="section-kicker">Contact</span>
+          <h2 className="section-title">Get In Touch</h2>
+          <p className="section-subtitle">
+            Have a project in mind, an engineering role, or just want to say hi? Let's connect.
+          </p>
+        </motion.div>
 
         <div className="contact__grid">
-          {/* Info Side */}
           <motion.div
             className="contact__info"
-            initial={{ opacity: 0, x: -40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.2 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.55, delay: 0.1 }}
           >
-            <h3 className="contact__info-title">Let's talk about everything!</h3>
+            <h3 className="contact__info-title">Let's build something together.</h3>
             <p className="contact__info-desc">
-              Feel free to reach out for collaborations, opportunities, or
-              just a friendly conversation. I'd love to hear from you!
+              Feel free to reach out for collaborations, opportunities, or a
+              conversation about full-stack systems and AI agents.
             </p>
 
             <div className="contact__info-list">
@@ -123,8 +121,8 @@ const Contact = () => {
                   rel="noopener noreferrer"
                   className="contact__social-link"
                   aria-label={social.label}
-                  whileHover={{ y: -4, scale: 1.15 }}
-                  whileTap={{ scale: 0.95 }}
+                  whileHover={{ y: -3 }}
+                  whileTap={{ scale: 0.96 }}
                 >
                   {social.icon}
                 </motion.a>
@@ -132,13 +130,12 @@ const Contact = () => {
             </div>
           </motion.div>
 
-          {/* Form Side */}
           <motion.form
             className="contact__form glass-card"
             onSubmit={handleSubmit}
-            initial={{ opacity: 0, x: 40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.3 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.55, delay: 0.18 }}
             id="contact-form"
           >
             <div className={`contact__field ${errors.name ? 'contact__field--error' : ''}`}>
@@ -151,18 +148,10 @@ const Contact = () => {
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
-                placeholder="John Doe"
+                placeholder="Jane Doe"
                 className="contact__input"
               />
-              {errors.name && (
-                <motion.span
-                  className="contact__error"
-                  initial={{ opacity: 0, y: -5 }}
-                  animate={{ opacity: 1, y: 0 }}
-                >
-                  {errors.name}
-                </motion.span>
-              )}
+              {errors.name && <span className="contact__error">{errors.name}</span>}
             </div>
 
             <div className={`contact__field ${errors.email ? 'contact__field--error' : ''}`}>
@@ -175,18 +164,10 @@ const Contact = () => {
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="john@example.com"
+                placeholder="jane@example.com"
                 className="contact__input"
               />
-              {errors.email && (
-                <motion.span
-                  className="contact__error"
-                  initial={{ opacity: 0, y: -5 }}
-                  animate={{ opacity: 1, y: 0 }}
-                >
-                  {errors.email}
-                </motion.span>
-              )}
+              {errors.email && <span className="contact__error">{errors.email}</span>}
             </div>
 
             <div className={`contact__field ${errors.message ? 'contact__field--error' : ''}`}>
@@ -202,23 +183,13 @@ const Contact = () => {
                 className="contact__textarea"
                 rows="5"
               />
-              {errors.message && (
-                <motion.span
-                  className="contact__error"
-                  initial={{ opacity: 0, y: -5 }}
-                  animate={{ opacity: 1, y: 0 }}
-                >
-                  {errors.message}
-                </motion.span>
-              )}
+              {errors.message && <span className="contact__error">{errors.message}</span>}
             </div>
 
-            <motion.button
+            <button
               type="submit"
               className="btn-primary contact__submit"
               disabled={sending}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
               id="submit-btn"
             >
               {sending ? (
@@ -228,16 +199,12 @@ const Contact = () => {
                   Send Message <FaPaperPlane />
                 </>
               )}
-            </motion.button>
+            </button>
 
             {status === 'success' && (
-              <motion.div
-                className="contact__toast contact__toast--success"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-              >
-                ✅ Message sent successfully! I'll get back to you soon.
-              </motion.div>
+              <div className="contact__toast contact__toast--success">
+                Message sent successfully! I'll get back to you soon.
+              </div>
             )}
           </motion.form>
         </div>
